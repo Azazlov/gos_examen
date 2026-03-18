@@ -1,0 +1,40 @@
+2026-03-18 16:42:12,008 - INFO - ============================================================
+2026-03-18 16:42:12,008 - INFO - Starting MySQL User Setup Script
+2026-03-18 16:42:12,008 - INFO - ============================================================
+2026-03-18 16:42:22,711 - INFO - Encryption key generated
+2026-03-18 16:42:22,712 - INFO - Encryption key saved to encryption.key
+2026-03-18 16:42:22,761 - ERROR - Error connecting to MySQL: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+2026-03-18 16:42:22,761 - ERROR - Failed to connect to MySQL: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+2026-03-18 16:43:05,357 - INFO - ============================================================
+2026-03-18 16:43:05,357 - INFO - Starting MySQL User Setup Script
+2026-03-18 16:43:05,357 - INFO - ============================================================
+2026-03-18 16:43:07,948 - INFO - Encryption key loaded from encryption.key
+2026-03-18 16:43:07,974 - INFO - Connected to MySQL server at localhost:3306
+2026-03-18 16:43:35,777 - INFO - Users to create: ['user1', 'user2']
+2026-03-18 16:43:35,778 - INFO - 
+========================================
+2026-03-18 16:43:35,778 - INFO - Setting up user: user1
+2026-03-18 16:43:35,778 - INFO - ========================================
+2026-03-18 16:43:43,445 - INFO - User 'user1'@'localhost' created successfully
+2026-03-18 16:43:43,451 - INFO - Database 'user1_db' created successfully
+2026-03-18 16:43:43,455 - INFO - Privileges granted to 'user1'@'localhost' on database 'user1_db'
+2026-03-18 16:43:43,460 - INFO - Password encrypted
+2026-03-18 16:43:43,474 - INFO - Password table created and credentials stored in database 'user1_db'
+2026-03-18 16:43:43,475 - INFO - Setup completed for user: user1
+2026-03-18 16:43:43,475 - INFO - ✓ Successfully set up user: user1
+2026-03-18 16:43:43,475 - INFO - 
+========================================
+2026-03-18 16:43:43,475 - INFO - Setting up user: user2
+2026-03-18 16:43:43,475 - INFO - ========================================
+2026-03-18 16:43:46,984 - INFO - User 'user2'@'localhost' created successfully
+2026-03-18 16:43:46,987 - INFO - Database 'user2_db' created successfully
+2026-03-18 16:43:46,991 - INFO - Privileges granted to 'user2'@'localhost' on database 'user2_db'
+2026-03-18 16:43:46,993 - INFO - Password encrypted
+2026-03-18 16:43:47,005 - INFO - Password table created and credentials stored in database 'user2_db'
+2026-03-18 16:43:47,007 - INFO - Setup completed for user: user2
+2026-03-18 16:43:47,007 - INFO - ✓ Successfully set up user: user2
+2026-03-18 16:43:47,008 - INFO - 
+============================================================
+2026-03-18 16:43:47,008 - INFO - Setup script completed
+2026-03-18 16:43:47,008 - INFO - ============================================================
+2026-03-18 16:43:47,009 - INFO - MySQL connection closed

@@ -1,0 +1,78 @@
+flowchart TD
+    subgraph Setup["Setup Script (setup_users.py)"]
+        A1[Start] --> A2[Input MySQL Connection Params]
+        A2 --> A3[Load/Generate Encryption Key]
+        A3 --> A4[Connect to MySQL Server]
+        A4 --> A5[Input Usernames List]
+        A5 --> A6{For Each Username}
+        
+        A6 -->|Yes| A7[Input User Password]
+        A7 --> A8[Confirm Password]
+        A8 --> A9{Passwords Match?}
+        A9 -->|No| A6
+        A9 -->|Yes| A10[Create MySQL User]
+        A10 --> A11[Create Database username_db]
+        A11 --> A12[Grant ALL Privileges]
+        A12 --> A13[Encrypt Password with Fernet]
+        A13 --> A14[Create credentials Table]
+        A14 --> A15[Store Encrypted Password]
+        A15 --> A16[Log Success]
+        A16 --> A6
+        A6 -->|No| A17[Close Connection]
+        A17 --> A18[End]
+    end
+    
+    subgraph Rollback["Rollback Script (rollback_users.py)"]
+        B1[Start] --> B2[Input MySQL Connection Params]
+        B2 --> B3[Connect to MySQL Server]
+        B3 --> B4[Input Usernames List]
+        B4 --> B5{For Each Username}
+        
+        B5 -->|Yes| B6[Check if User Exists]
+        B6 --> B7{User Exists?}
+        B7 -->|No| B5
+        B7 -->|Yes| B8[Revoke Privileges]
+        B8 --> B9[Drop Database username_db]
+        B9 --> B10[Drop MySQL User]
+        B10 --> B11[Log Success]
+        B11 --> B5
+        B5 -->|No| B12{Cleanup Options}
+        B12 -->|Delete Key| B13[Delete encryption.key]
+        B12 -->|Delete Logs| B14[Delete Log Files]
+        B13 --> B15[Close Connection]
+        B14 --> B15
+        B15 --> B16[End]
+    end
+    
+    subgraph Storage["Data Storage"]
+        D1[(MySQL Server)]
+        D2[mysql.user - User Accounts]
+        D3[username_db - User Database]
+        D4[credentials Table]
+        D5[username VARCHAR]
+        D6[password TEXT - Encrypted]
+        D7[encryption.key - Fernet Key]
+    end
+    
+    subgraph Logging["Logging System"]
+        L1[Console Output]
+        L2[setup_users.log]
+        L3[rollback_users.log]
+    end
+    
+    A10 -.-> D2
+    A11 -.-> D3
+    A14 -.-> D4
+    A13 -.-> D7
+    B8 -.-> D2
+    B9 -.-> D3
+    
+    A16 -.-> L1
+    A16 -.-> L2
+    B11 -.-> L1
+    B11 -.-> L3
+    
+    style Setup fill:#e1f5fe
+    style Rollback fill:#ffebee
+    style Storage fill:#f3e5f5
+    style Logging fill:#e8f5e9
